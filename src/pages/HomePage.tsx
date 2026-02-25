@@ -1,138 +1,82 @@
-// Home page of the app.
-// Currently a demo placeholder "please wait" screen.
-// Replace this file with your actual app UI. Do not delete it to use some other file as homepage. Simply replace the entire contents of this file.
-
-import { useEffect, useMemo, useState } from 'react'
-import { Sparkles } from 'lucide-react'
-
-import { ThemeToggle } from '@/components/ThemeToggle'
-import { HAS_TEMPLATE_DEMO, TemplateDemo } from '@/components/TemplateDemo'
-import { Button } from '@/components/ui/button'
-import { Toaster, toast } from '@/components/ui/sonner'
-
-function formatDuration(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000))
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m}:${s.toString().padStart(2, '0')}`
-}
-
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Apple, Sparkles, ChevronLeft, ShieldCheck, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/ThemeToggle';
 export function HomePage() {
-  const [coins, setCoins] = useState(0)
-  const [isRunning, setIsRunning] = useState(false)
-  const [startedAt, setStartedAt] = useState<number | null>(null)
-  const [elapsedMs, setElapsedMs] = useState(0)
-
-  useEffect(() => {
-    if (!isRunning || startedAt === null) return
-
-    const t = setInterval(() => {
-      setElapsedMs(Date.now() - startedAt)
-    }, 250)
-
-    return () => clearInterval(t)
-  }, [isRunning, startedAt])
-
-  const formatted = useMemo(() => formatDuration(elapsedMs), [elapsedMs])
-
-  const onPleaseWait = () => {
-    setCoins((c) => c + 1)
-
-    if (!isRunning) {
-      // Resume from the current elapsed time
-      setStartedAt(Date.now() - elapsedMs)
-      setIsRunning(true)
-      toast.success('Building your app…', {
-        description: "Hang tight — we're setting everything up.",
-      })
-      return
-    }
-
-    setIsRunning(false)
-    toast.info('Still working…', {
-      description: 'You can come back in a moment.',
-    })
-  }
-
-  const onReset = () => {
-    setCoins(0)
-    setIsRunning(false)
-    setStartedAt(null)
-    setElapsedMs(0)
-    toast('Reset complete')
-  }
-
-  const onAddCoin = () => {
-    setCoins((c) => c + 1)
-    toast('Coin added')
-  }
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 overflow-hidden relative">
+    <div className="min-h-screen bg-background relative overflow-hidden">
       <ThemeToggle />
-      <div className="absolute inset-0 bg-gradient-rainbow opacity-10 dark:opacity-20 pointer-events-none" />
-
-      <div className="text-center space-y-8 relative z-10 animate-fade-in w-full">
-        <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-primary floating">
-            <Sparkles className="w-8 h-8 text-white rotating" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-3xl" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-20 lg:py-32">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8 text-right">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+              <Sparkles className="w-4 h-4" />
+              <span>هوشمندترین دستیار تغذیه پارسی</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold leading-tight">
+              زندگی سالم‌تر با <br />
+              <span className="text-primary italic">سیب لایف</span>
+            </h1>
+            <p className="text-xl text-muted-foreground leading-relaxed max-w-xl">
+              سیب لایف با استفاده از هوش مصنوعی، برنامه‌ای کاملاً شخصی‌سازی شده بر اساس متابولیسم و اهداف شما طراحی می‌کند. نه فقط یک رژ��م، بلکه یک سبک زندگی.
+            </p>
+            <div className="flex flex-wrap gap-4 justify-end">
+              <Button asChild size="lg" className="rounded-2xl h-14 px-8 text-lg btn-bounce bg-primary">
+                <Link to="/onboarding">
+                  شروع رایگان
+                  <ChevronLeft className="mr-2 w-5 h-5" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" className="rounded-2xl h-14 px-8 text-lg">
+                درباره ما
+              </Button>
+            </div>
+            <div className="grid grid-cols-3 gap-6 pt-8">
+              <div className="space-y-2">
+                <ShieldCheck className="w-6 h-6 text-primary" />
+                <div className="font-bold">دقیق</div>
+                <p className="text-xs text-muted-foreground">محاسبات اختصاصی BMR</p>
+              </div>
+              <div className="space-y-2">
+                <Zap className="w-6 h-6 text-secondary" />
+                <div className="font-bold">سریع</div>
+                <p className="text-xs text-muted-foreground">تولید برنامه در لحظه</p>
+              </div>
+              <div className="space-y-2">
+                <Apple className="w-6 h-6 text-green-500" />
+                <div className="font-bold">متنوع</div>
+                <p className="text-xs text-muted-foreground">غذاهای سفره ایرانی</p>
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="relative z-10 aspect-square rounded-[3rem] overflow-hidden shadow-2xl rotate-3 border-8 border-white dark:border-zinc-800">
+               <img 
+                src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=800" 
+                alt="Healthy food" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-6 z-20 bg-card p-6 rounded-3xl shadow-xl border illustrative-card max-w-[200px]">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-green-100 rounded-lg">
+                  <Apple className="w-5 h-5 text-green-600" />
+                </div>
+                <div className="font-bold text-sm">برنامه امروز</div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                صبحانه: نا�� سنگک + پنیر و گردو + چای
+              </p>
+            </div>
           </div>
         </div>
-
-        <div className="space-y-3">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-balance leading-tight">
-            Creating your <span className="text-gradient">app</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">
-            Your application would be ready soon.
-          </p>
-        </div>
-
-        {HAS_TEMPLATE_DEMO ? (
-          <div className="max-w-5xl mx-auto text-left">
-            <TemplateDemo />
-          </div>
-        ) : (
-          <>
-            <div className="flex justify-center gap-4">
-              <Button
-                size="lg"
-                onClick={onPleaseWait}
-                className="btn-gradient px-8 py-4 text-lg font-semibold hover:-translate-y-0.5 transition-all duration-200"
-                aria-live="polite"
-              >
-                Please Wait
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-              <div>
-                Time elapsed:{' '}
-                <span className="font-medium tabular-nums text-foreground">{formatted}</span>
-              </div>
-              <div>
-                Coins:{' '}
-                <span className="font-medium tabular-nums text-foreground">{coins}</span>
-              </div>
-            </div>
-
-            <div className="flex justify-center gap-2">
-              <Button variant="outline" size="sm" onClick={onReset}>
-                Reset
-              </Button>
-              <Button variant="outline" size="sm" onClick={onAddCoin}>
-                Add Coin
-              </Button>
-            </div>
-          </>
-        )}
       </div>
-
-      <footer className="absolute bottom-8 text-center text-muted-foreground/80">
-        <p>Powered by Cloudflare</p>
+      <footer className="py-8 border-t text-center text-muted-foreground text-sm">
+        <p>تمامی حقوق برای سیب لایف محفوظ است. هوش مصنوعی ممکن است خطا داشته باشد.</p>
       </footer>
-
-      <Toaster richColors closeButton />
     </div>
-  )
+  );
 }

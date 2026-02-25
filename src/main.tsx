@@ -12,24 +12,35 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
-
+import { OnboardingPage } from '@/pages/OnboardingPage'
+import { DashboardPage } from '@/pages/DashboardPage'
+import { RTLProvider } from '@/components/layout/RTLProvider'
 const queryClient = new QueryClient();
-
 const router = createBrowserRouter([
   {
     path: "/",
     element: <HomePage />,
     errorElement: <RouteErrorBoundary />,
   },
+  {
+    path: "/onboarding",
+    element: <OnboardingPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
 ]);
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ErrorBoundary>
-        <RouterProvider router={router} />
+        <RTLProvider>
+          <RouterProvider router={router} />
+        </RTLProvider>
       </ErrorBoundary>
     </QueryClientProvider>
   </StrictMode>,
 )
-   
