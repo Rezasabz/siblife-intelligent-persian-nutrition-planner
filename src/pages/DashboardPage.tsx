@@ -8,6 +8,7 @@ import { NutritionSummary } from '@/components/dashboard/NutritionSummary';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { exportPlanToPDF } from '@/lib/export-utils';
+import { toast } from 'sonner';
 export function DashboardPage() {
   const navigate = useNavigate();
   const profile = useAppStore(s => s.profile);
@@ -20,13 +21,22 @@ export function DashboardPage() {
     return (
       <div className="flex flex-col items-center justify-center h-screen space-y-4">
         <AlertCircle className="text-muted-foreground w-12 h-12" />
-        <p className="text-xl font-medium">پروفیلی پیدا نشد</p>
+        <p className="text-xl font-medium">پروفیلی پید�� نشد</p>
         <Button onClick={() => navigate('/onboarding')}>ساخت پروفایل</Button>
       </div>
     );
   }
   const handleExport = () => {
-    if (mealPlan) exportPlanToPDF(mealPlan);
+    if (mealPlan) {
+      exportPlanToPDF(mealPlan);
+      toast.success('فایل PDF با موفقیت تولید شد.');
+    }
+  };
+  const handleReset = () => {
+    if (confirm('آیا از حذف تمام اطلاعات و شروع دوباره اطمینان دارید؟')) {
+      resetApp();
+      navigate('/');
+    }
   };
   const targetCalories = stats.macros.calories;
   return (
@@ -41,14 +51,15 @@ export function DashboardPage() {
           >
             <div className="max-w-md w-full p-8 text-center space-y-6">
               <Sparkles className="w-24 h-24 mx-auto text-primary animate-pulse" />
-              <h2 className="text-2xl font-bold">هوش مصنوعی ��ر حال تنظیم برنامه...</h2>
+              <h2 className="text-2xl font-bold">��وش مصنوعی در حال تنظیم برنامه...</h2>
               <Progress value={undefined} className="h-2" />
+              <p className="text-muted-foreground text-sm">در حال انتخا�� بهترین غذاهای ایرانی بر اساس متابولیسم شما.</p>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
-        <div>
+        <div className="text-right">
           <h1 className="text-4xl font-bold">سلام، {profile.name}! 👋</h1>
           <p className="text-muted-foreground mt-2 text-lg">برنامه تغذیه هوشمند شما آماده است.</p>
         </div>
@@ -63,7 +74,7 @@ export function DashboardPage() {
             variant="outline"
             size="icon"
             className="rounded-xl h-10 w-10 text-muted-foreground hover:text-destructive"
-            onClick={() => { if(confirm('مطمئن هستید؟')) resetApp(); }}
+            onClick={handleReset}
           >
             <RefreshCw className="w-5 h-5" />
           </Button>
@@ -89,10 +100,13 @@ export function DashboardPage() {
         ) : (
           <div className="p-16 text-center border-2 border-dashed rounded-[2.5rem] bg-muted/20">
             <h3 className="text-xl font-bold mb-2">هنوز برنامه‌ای ندارید</h3>
-            <p className="text-muted-foreground mb-8">روی «رژیم جدید» کل��ک کنید تا برنامه برای {targetCalories} کالری تولید شود.</p>
+            <p className="text-muted-foreground mb-8">روی «رژیم جدید» کلیک کنید تا برنامه برای {targetCalories} کالری تولید شود.</p>
             <Button onClick={generateAIPlan} className="rounded-xl px-8">همین حالا بساز</Button>
           </div>
         )}
+      </div>
+      <div className="mt-12 p-6 bg-accent rounded-2xl text-center text-xs text-muted-foreground">
+        نکته: تعداد درخواست‌ها به هوش مصنوعی محدود است. لطفاً در استفاده از دکمه «رژیم جدید» دقت فرمایید.
       </div>
     </div>
   );

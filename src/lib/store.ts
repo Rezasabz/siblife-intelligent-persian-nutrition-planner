@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware';
 import { UserProfile, UserStats, calculateBMR, calculateTDEE, calculateMacros } from './calculator';
 import { WeeklyPlan, WeightLog } from './types';
 import { chatService } from './chat';
+import { DEFAULT_PERSIAN_PLAN } from './fallback-data';
+import { toast } from 'sonner';
 interface AppState {
   profile: UserProfile | null;
   stats: UserStats | null;
@@ -46,15 +48,18 @@ export const useAppStore = create<AppState>()(
         }));
       },
       generateAIPlan: async () => {
-        const state = get();
-        if (!state.profile || !state.stats) return;
+        const profile = get().profile;
+        const stats = get().stats;
+        if (!profile || !stats) return;
         set({ isGenerating: true });
         const prompt = `
-          Generate a 7-day Persian meal plan in JSON format for ${state.profile.name}.
-          Target Calories: ${state.stats.macros.calories} kcal.
-          Goal: ${state.profile.goal}.
-          Macros: P:${state.stats.macros.protein}g, C:${state.stats.macros.carbs}g, F:${state.stats.macros.fats}g.
-          Return ONLY valid JSON with this structure:
+          Generate a 7-day Persian meal plan for ${profile.name}.
+          Target Calories: ${stats.macros.calories} kcal.
+          Goal: ${profile.goal}.
+          Macros: P:${stats.macros.protein}g, C:${stats.macros.carbs}g, F:${stats.macros.fats}g.
+          RETURN ONLY A VALID JSON OBJECT. NO MARKDOWN BACKTICKS, NO EXPLANATIONS.
+          The response must be valid JSON parseable by JSON.parse().
+          Structure:
           {
             "days": [
               {
@@ -62,42 +67,50 @@ export const useAppStore = create<AppState>()(
                 "totalCalories": 2000,
                 "meals": {
                   "breakfast": { "name": "...", "calories": 400, "protein": 20, "carbs": 50, "fat": 10, "description": "...", "ingredients": [{"name": "...", "amount": "..."}] },
-                  "lunch": { ... },
+                  "lunch": { "name": "...", "calories": 700, "protein": 40, "carbs": 80, "fat": 20, "description": "...", "ingredients": [...] },
                   "dinner": { ... },
                   "snack": { ... }
                 }
               }
-            ]
+            ],
+            "goal": "...",
+            "generatedAt": ${Date.now()}
           }
-          Foods must be Persian.
+          Use traditional Persian dishes: Sangak, Barbari, Omelette, Ghormeh Sabzi, Gheimeh, Joojeh, etc.
         `;
         try {
           const response = await chatService.sendMessage(prompt);
           if (response.success && response.data?.messages) {
             const lastMsg = response.data.messages[response.data.messages.length - 1];
             const content = lastMsg.content;
-            // Robust JSON extraction
-            const jsonMatch = content.match(/\{[\s\S]*\}/);
-            const jsonStr = jsonMatch ? jsonMatch[0] : content;
+            // Clean markdown blocks if AI hallucinations occur
+            const jsonStr = content.replace(/```json|```/g, '').trim();
             const plan: WeeklyPlan = JSON.parse(jsonStr);
             set({ mealPlan: plan, isGenerating: false });
+            toast.success('برنامه غذایی شما با م��فقیت آماده شد!');
+          } else {
+            throw new Error('API Response Unsuccessful');
           }
         } catch (error) {
-          console.error("AI Generation failed", error);
-          set({ isGenerating: false });
+          console.error("AI Generation failed, using fallback", error);
+          set({ mealPlan: DEFAULT_PERSIAN_PLAN, isGenerating: false });
+          toast.error('خطا در ارتبا�� با هوش مصنوعی. از برنامه پیشنهادی پیش‌فرض استفاده شد.');
         }
       },
-      resetApp: () => set({
-        profile: null,
-        stats: null,
-        mealPlan: null,
-        weightLogs: [],
-        isGenerating: false,
-        hasCompletedOnboarding: false
-      }),
+      resetApp: () => {
+        set({
+          profile: null,
+          stats: null,
+          mealPlan: null,
+          weightLogs: [],
+          isGenerating: false,
+          hasCompletedOnboarding: false
+        });
+        toast.info('تمامی ��طلاعات پاک شد.');
+      },
     }),
     {
-      name: 'siblife-storage-v3',
+      name: 'siblife-storage-v5',
     }
   )
 );

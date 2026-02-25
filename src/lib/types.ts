@@ -28,4 +28,8 @@ export interface WeeklyPlan {
   generatedAt: number;
   goal: string;
 }
+export interface WeightLog {
+  date: string;
+  weight: number;
+}
 export type { UserProfile, UserStats };

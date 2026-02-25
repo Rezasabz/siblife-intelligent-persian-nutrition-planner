@@ -13,7 +13,7 @@ export function NutritionSummary() {
       title: 'متابولیسم پایه (BMR)',
       value: Math.round(stats.bmr),
       unit: 'کالری',
-      desc: 'حداقل کالری ��ر استراحت',
+      desc: 'حداقل انرژی در استراحت',
       icon: Flame,
       color: 'text-orange-500',
       bg: 'bg-orange-50'
@@ -31,7 +31,7 @@ export function NutritionSummary() {
       title: 'هدف روزانه',
       value: targetCals,
       unit: 'کالری',
-      desc: `مناسب برای ${profile.goal === 'lose' ? 'کاهش وزن' : profile.goal === 'gain' ? 'افزایش وزن' : 'ت��بیت'}`,
+      desc: `مناسب برای ${profile.goal === 'lose' ? 'کاهش وزن' : profile.goal === 'gain' ? 'افزایش وزن' : 'تثبیت وزن'}`,
       icon: Target,
       color: 'text-primary',
       bg: 'bg-primary/10'
@@ -49,21 +49,21 @@ export function NutritionSummary() {
   return (
     <>
       {metrics.map((m, i) => (
-        <Card key={i} className="illustrative-card border-none shadow-sm hover:shadow-md">
+        <Card key={i} className="illustrative-card border-none shadow-sm hover:shadow-md text-right">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-bold text-muted-foreground">{m.title}</CardTitle>
-            <div className={`p-2 rounded-lg ${m.bg} ${m.color}`}>
+            <div className={`p-2 rounded-lg ${m.bg} ${m.color} order-first`}>
               <m.icon size={16} />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold flex items-baseline gap-1">
-              {m.value}
+            <div className="text-3xl font-bold flex items-baseline gap-1 justify-end">
               <span className="text-xs font-normal text-muted-foreground">{m.unit}</span>
+              {m.value}
             </div>
-            <p className="text-[10px] text-muted-foreground mt-1.5 flex items-center gap-1">
-              <span className={`w-1 h-1 rounded-full ${m.color.replace('text-', 'bg-')}`} />
+            <p className="text-[10px] text-muted-foreground mt-1.5 flex items-center gap-1 justify-end">
               {m.desc}
+              <span className={`w-1 h-1 rounded-full ${m.color.replace('text-', 'bg-')}`} />
             </p>
           </CardContent>
         </Card>
