@@ -14,6 +14,7 @@ import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { OnboardingPage } from '@/pages/OnboardingPage'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { ProgressPage } from '@/pages/ProgressPage'
 import { RTLProvider } from '@/components/layout/RTLProvider'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -30,6 +31,11 @@ const router = createBrowserRouter([
   {
     path: "/dashboard",
     element: <DashboardPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/progress",
+    element: <ProgressPage />,
     errorElement: <RouteErrorBoundary />,
   },
 ]);

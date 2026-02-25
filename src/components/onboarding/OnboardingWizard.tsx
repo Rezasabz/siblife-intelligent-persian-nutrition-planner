@@ -14,7 +14,7 @@ import { User, Activity, Target, ArrowLeft, ArrowRight, CheckCircle2 } from 'luc
 const schema = z.object({
   name: z.string().min(2, 'نام الزامی است'),
   age: z.coerce.number().min(10, 'سن باید بالای ۱۰ سال باشد').max(100),
-  weight: z.coerce.number().min(30, 'و��ن نامعتبر').max(250),
+  weight: z.coerce.number().min(30, 'وزن نامعتبر').max(250),
   height: z.coerce.number().min(100, 'قد نامعتبر').max(250),
   gender: z.enum(['male', 'female']),
   activityLevel: z.enum(['sedentary', 'light', 'moderate', 'active', 'extra_active']),
@@ -36,6 +36,7 @@ export function OnboardingWizard() {
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
+      name: '',
       gender: 'female',
       activityLevel: 'moderate',
       goal: 'maintain',
@@ -58,7 +59,7 @@ export function OnboardingWizard() {
   const prevStep = () => setStep(s => s - 1);
   if (isFinishing) {
     return (
-      <motion.div 
+      <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         className="text-center space-y-4"
@@ -68,8 +69,8 @@ export function OnboardingWizard() {
             <CheckCircle2 size={48} />
           </div>
         </div>
-        <h2 className="text-2xl font-bold">اطلاعات ذخیره شد!</h2>
-        <p className="text-muted-foreground">در حال انتقال به داشبورد هوشمند شما...</p>
+        <h2 className="text-2xl font-bold">اطلاعا�� ذخیره شد!</h2>
+        <p className="text-muted-foreground">در حال ان��قال به داشبورد هوشمند شما...</p>
       </motion.div>
     );
   }
@@ -101,7 +102,7 @@ export function OnboardingWizard() {
                     <User />
                   </div>
                   <CardTitle className="text-2xl">اطلاعات پایه</CardTitle>
-                  <CardDescription>برای محاسبه دقیق سوخت‌وساز، اطلاعات خود را وارد کنید.</CardDescription>
+                  <CardDescription>برای محاسبه د��یق سوخت‌وساز، اطلاعات خود را وارد کنید.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
@@ -170,9 +171,9 @@ export function OnboardingWizard() {
                   >
                     {[
                       { id: 'sedentary', label: 'کم‌تحرک', desc: 'کارمندی، ورزش کم یا بدون ورزش' },
-                      { id: 'light', label: 'فعالیت سبک', desc: '۱ تا ۳ روز ورزش در هفت��' },
+                      { id: 'light', label: 'فعالیت سبک', desc: '۱ تا ۳ روز ورزش در هفته' },
                       { id: 'moderate', label: 'فعالیت متوسط', desc: '۳ تا ۵ روز ورزش در هفته' },
-                      { id: 'active', label: 'فعالیت زیاد', desc: '۶ تا ۷ روز ورزش سن��ین' },
+                      { id: 'active', label: 'فعالیت زیاد', desc: '۶ تا ۷ روز ورزش سنگین' },
                       { id: 'extra_active', label: 'بسیار فعال', desc: 'ورزشکار حرفه‌ای یا شغل فیزیکی سنگین' },
                     ].map((item) => (
                       <div key={item.id} className="flex items-center space-x-3 space-x-reverse p-3 rounded-xl border hover:bg-muted/50 transition-colors">
@@ -202,7 +203,7 @@ export function OnboardingWizard() {
                     <Target />
                   </div>
                   <CardTitle className="text-2xl">هدف شما</CardTitle>
-                  <CardDescription>چه نتیجه‌ای را دن��ال می‌کنید؟</CardDescription>
+                  <CardDescription>چه نتیجه‌ای را دنبال می‌کنید؟</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <RadioGroup
@@ -232,7 +233,7 @@ export function OnboardingWizard() {
         <div className="mt-8 flex justify-between">
           {step > 1 ? (
             <Button type="button" variant="outline" onClick={prevStep} className="btn-bounce">
-              <ArrowRight className="ml-2 w-4 h-4" /> مرحله قبل
+              <ArrowRight className="ml-2 w-4 h-4" /> م��حله قبل
             </Button>
           ) : <div />}
           {step < 3 ? (
@@ -241,7 +242,7 @@ export function OnboardingWizard() {
             </Button>
           ) : (
             <Button type="submit" className="bg-primary hover:bg-primary/90 btn-bounce">
-              تایید و شروع
+              تایید و ��روع
             </Button>
           )}
         </div>

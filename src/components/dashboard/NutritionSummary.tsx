@@ -13,7 +13,7 @@ export function NutritionSummary() {
       title: 'متابولیسم پایه (BMR)',
       value: Math.round(stats.bmr),
       unit: 'کالری',
-      desc: 'حداقل کالری در استراحت',
+      desc: 'حداقل کالری ��ر استراحت',
       icon: Flame,
       color: 'text-orange-500',
       bg: 'bg-orange-50'
@@ -22,7 +22,7 @@ export function NutritionSummary() {
       title: 'نیاز روزانه (TDEE)',
       value: Math.round(stats.tdee),
       unit: 'کالری',
-      desc: 'با احتساب ��عالیت روزانه',
+      desc: 'با احتساب فعالیت روزانه',
       icon: Zap,
       color: 'text-yellow-500',
       bg: 'bg-yellow-50'
@@ -31,7 +31,7 @@ export function NutritionSummary() {
       title: 'هدف روزانه',
       value: targetCals,
       unit: 'کالری',
-      desc: `مناسب برای ${profile.goal === 'lose' ? 'کاهش ��زن' : profile.goal === 'gain' ? 'افزایش وزن' : 'تثبیت'}`,
+      desc: `مناسب برای ${profile.goal === 'lose' ? 'کاهش وزن' : profile.goal === 'gain' ? 'افزایش وزن' : 'ت��بیت'}`,
       icon: Target,
       color: 'text-primary',
       bg: 'bg-primary/10'

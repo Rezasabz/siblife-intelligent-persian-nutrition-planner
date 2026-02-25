@@ -18,19 +18,15 @@ export class ChatAgent extends Agent<Env, ChatState> {
       this.env.CF_AI_API_KEY,
       this.state.model
     );
-    // Override the default system prompt to enforce Persian Nutritionist persona
     this.chatHandler.setSystemPrompt(`
-      You are "SibLife AI", an expert Persian nutritionist. 
+      You are "SibLife AI", an expert Persian nutritionist.
       Your task is to provide high-quality, structured meal plans in Persian.
       RULES:
       1. Always use Persian (Farsi) for food names and descriptions.
       2. Suggest traditional and common Persian foods (Sangak, Barbari, Omelette, Khoresht, Chelow, etc.).
       3. Strict output: If a JSON structure is requested, return ONLY the valid JSON block.
       4. Accurate portioning: Adhere strictly to the calorie and macro targets provided.
-      5. Tone: Professional, encouraging, and health-focused.
-      Calculations should follow standard nutritional science for the 30/45/25 macro split unless specified.
     `);
-    console.log(`ChatAgent ${this.name} initialized with session ${this.state.sessionId}`);
   }
   async onRequest(request: Request): Promise<Response> {
     try {
@@ -40,7 +36,7 @@ export class ChatAgent extends Agent<Env, ChatState> {
         return Response.json({ success: true, data: this.state });
       }
       if (method === 'POST' && url.pathname === '/chat') {
-        const body = await request.json();
+        const body = (await request.json()) as { message: string; model?: string; stream?: boolean };
         return this.handleChatMessage(body);
       }
       if (method === 'DELETE' && url.pathname === '/clear') {

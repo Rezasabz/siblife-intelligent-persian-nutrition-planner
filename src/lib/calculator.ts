@@ -17,6 +17,7 @@ export interface UserStats {
     protein: number;
     carbs: number;
     fats: number;
+    calories: number;
   };
 }
 export const calculateBMR = (profile: UserProfile): number => {
@@ -37,7 +38,7 @@ export const calculateTDEE = (bmr: number, activity: ActivityLevel): number => {
   };
   return Math.round(bmr * factors[activity]);
 };
-export const calculateMacros = (tdee: number, goal: Goal) => {
+export const calculateMacros = (tdee: number, goal: Goal): UserStats['macros'] => {
   let targetCalories = tdee;
   if (goal === 'lose') targetCalories -= 500;
   if (goal === 'gain') targetCalories += 500;
