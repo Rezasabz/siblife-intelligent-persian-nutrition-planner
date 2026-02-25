@@ -1,6 +1,6 @@
 # Sib Life Planner
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Rezasabz/siblife-intelligent-persian-nutrition-planner)
 
 A production-ready AI-powered life planning application built on Cloudflare Workers. Features multi-session chat with intelligent agents, tool integration (web search, weather, MCP tools), streaming responses, and a modern React frontend with Shadcn UI.
 
@@ -84,7 +84,7 @@ wrangler deploy
 - Assets auto-bundle to KV via `assets` config (SPA fallback).
 - Custom domain: `wrangler deploy --name production`.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Rezasabz/siblife-intelligent-persian-nutrition-planner)
 
 ## 🔧 Customization
 
