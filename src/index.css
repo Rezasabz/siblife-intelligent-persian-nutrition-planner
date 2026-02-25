@@ -23,7 +23,7 @@
     --border: 220 13% 91%;
     --input: 220 13% 91%;
     --ring: 160 84% 39%;
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
   .dark {
     --background: 224 71.4% 4.1%;
@@ -56,10 +56,19 @@
 }
 @layer components {
   .illustrative-card {
-    @apply rounded-3xl bg-card border shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+    @apply rounded-[2.5rem] bg-card border shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
   }
   .btn-bounce {
-    @apply active:scale-95 transition-transform;
+    @apply active:scale-95 transition-transform duration-150;
+  }
+}
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 [dir='rtl'] {

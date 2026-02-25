@@ -50,16 +50,16 @@ export const useAppStore = create<AppState>()(
       generateAIPlan: async () => {
         const profile = get().profile;
         const stats = get().stats;
-        if (!profile || !stats) return;
+        if (!profile || !stats || get().isGenerating) return;
         set({ isGenerating: true });
         const prompt = `
           Generate a 7-day Persian meal plan for ${profile.name}.
           Target Calories: ${stats.macros.calories} kcal.
           Goal: ${profile.goal}.
           Macros: P:${stats.macros.protein}g, C:${stats.macros.carbs}g, F:${stats.macros.fats}g.
-          RETURN ONLY A VALID JSON OBJECT. NO MARKDOWN BACKTICKS, NO EXPLANATIONS.
-          The response must be valid JSON parseable by JSON.parse().
-          Structure:
+          STRICT REQUIREMENT: Return ONLY a valid JSON object. 
+          Use traditional Persian dishes: Sangak, Barbari, Omelette, Ghormeh Sabzi, Gheimeh, Joojeh, etc.
+          Format:
           {
             "days": [
               {
@@ -67,34 +67,41 @@ export const useAppStore = create<AppState>()(
                 "totalCalories": 2000,
                 "meals": {
                   "breakfast": { "name": "...", "calories": 400, "protein": 20, "carbs": 50, "fat": 10, "description": "...", "ingredients": [{"name": "...", "amount": "..."}] },
-                  "lunch": { "name": "...", "calories": 700, "protein": 40, "carbs": 80, "fat": 20, "description": "...", "ingredients": [...] },
+                  "lunch": { ... },
                   "dinner": { ... },
                   "snack": { ... }
                 }
               }
             ],
-            "goal": "...",
+            "goal": "${profile.goal}",
             "generatedAt": ${Date.now()}
           }
-          Use traditional Persian dishes: Sangak, Barbari, Omelette, Ghormeh Sabzi, Gheimeh, Joojeh, etc.
         `;
         try {
           const response = await chatService.sendMessage(prompt);
           if (response.success && response.data?.messages) {
             const lastMsg = response.data.messages[response.data.messages.length - 1];
             const content = lastMsg.content;
-            // Clean markdown blocks if AI hallucinations occur
-            const jsonStr = content.replace(/```json|```/g, '').trim();
+            // Robust JSON extraction using first '{' and last '}'
+            const startIdx = content.indexOf('{');
+            const endIdx = content.lastIndexOf('}');
+            if (startIdx === -1 || endIdx === -1) throw new Error('No JSON block found');
+            const jsonStr = content.substring(startIdx, endIdx + 1);
             const plan: WeeklyPlan = JSON.parse(jsonStr);
+            if (!plan.days || !Array.isArray(plan.days) || plan.days.length === 0) {
+              throw new Error('Invalid plan structure');
+            }
             set({ mealPlan: plan, isGenerating: false });
-            toast.success('برنامه غذایی شما با م��فقیت آماده شد!');
+            toast.success('برنامه غذایی شما با موفقیت آماده شد!');
           } else {
             throw new Error('API Response Unsuccessful');
           }
         } catch (error) {
-          console.error("AI Generation failed, using fallback", error);
+          console.error("AI Generation failed:", error);
           set({ mealPlan: DEFAULT_PERSIAN_PLAN, isGenerating: false });
-          toast.error('خطا در ارتبا�� با هوش مصنوعی. از برنامه پیشنهادی پیش‌فرض استفاده شد.');
+          toast.error('خطا در تولید هوشمند. از برنامه پیش‌فرض استفاده شد.');
+        } finally {
+          set({ isGenerating: false });
         }
       },
       resetApp: () => {
@@ -106,11 +113,11 @@ export const useAppStore = create<AppState>()(
           isGenerating: false,
           hasCompletedOnboarding: false
         });
-        toast.info('تمامی ��طلاعات پاک شد.');
+        toast.info('تمامی اطلاعات پاک شد.');
       },
     }),
     {
-      name: 'siblife-storage-v5',
+      name: 'siblife-storage-v6',
     }
   )
 );
