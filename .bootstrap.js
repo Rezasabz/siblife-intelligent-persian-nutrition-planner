@@ -77,13 +77,7 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [
-    "bun add jspdf@^2.5.1",
-    "bun add jspdf-autotable@^3.7.6",
-    "bun add html2canvas@^1.4.1",
-    "bun add react-circular-progressbar@^2.1.0",
-    "bun add react-confetti@^6.1.0"
-];
+    const commands = [];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
