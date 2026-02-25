@@ -8,18 +8,19 @@ import { ChatCompletionMessageFunctionToolCall } from 'openai/resources/index.mj
  * 
  * This class encapsulates the OpenAI integration and tool execution logic,
  * making it easy for AI developers to understand and extend the functionality.
- */
-export class ChatHandler {
+ */export class ChatHandler {
   private client: OpenAI;
   private model: string;
-
+  private customSystemPrompt: string | null = null;
   constructor(aiGatewayUrl: string, apiKey: string, model: string) {
     this.client = new OpenAI({ 
       baseURL: aiGatewayUrl,
       apiKey: apiKey
     });
-    console.log("BASE URL", aiGatewayUrl);
-    this.model = model;
+    console.log("BASE URL", aiGatewayUrl);    this.model = model;
+  }
+  setSystemPrompt(prompt: string) {
+    this.customSystemPrompt = prompt;
   }
 
   /**
@@ -214,12 +215,12 @@ export class ChatHandler {
    */
   private buildConversationMessages(userMessage: string, history: Message[]) {
     return [
-      { 
-        role: 'system' as const, 
-        content: 'You are a helpful AI assistant that helps users build and deploy web applications. You provide clear, concise guidance on development, deployment, and troubleshooting. Keep responses practical and actionable.' 
+      {
+        role: 'system' as const,
+        content: this.customSystemPrompt || 'You are a helpful AI assistant.'
       },
-      ...history.slice(-5).map(m => ({ 
-        role: m.role, 
+      ...history.slice(-5).map(m => ({
+        role: m.role,
         content: m.content 
       })),
       { role: 'user' as const, content: userMessage }
